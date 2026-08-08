@@ -1,67 +1,168 @@
 # InvoiceFlow
 
-A modern invoice and expense management app for freelancers and small businesses, built as a milestone-one SaaS shell: application UI, mock data, and local persistence — no backend yet.
+A modern invoice and expense management SaaS interface designed for freelancers and small businesses.
 
-## Stack
+InvoiceFlow provides a polished dashboard for managing invoices, clients, and expenses, with automatic invoice calculations, status tracking, responsive layouts, dark mode, and local persistence.
 
-- Next.js 16 (App Router) + TypeScript (strict)
-- Tailwind CSS v4 (CSS-variable design tokens, light/dark themes)
-- Radix UI primitives, hand-built into shadcn-style components (Button, Card, Dialog, Select, Dropdown, Tabs, etc.)
-- Recharts for the revenue chart
-- Lucide React icons
-- next-themes for theme switching
-- Local mock data + localStorage (invoices only, for now) — no database, no auth
+> **Current status:** Frontend-focused SaaS prototype with mock data and local persistence. No backend or authentication yet.
 
-## Getting started
+## ✨ Features
+
+- 📊 Dashboard with revenue and invoice overview
+- 🧾 Create, view, edit, and manage invoices
+- 🧮 Automatic subtotal, tax, discount, and total calculations
+- 📌 Invoice status tracking
+- 🔎 Invoice search and filtering
+- 👥 Client management and client billing insights
+- 💰 Expense tracking
+- 📈 Revenue visualization with Recharts
+- 💾 Local invoice persistence using `localStorage`
+- 🌙 Light and dark themes
+- 📱 Responsive desktop, tablet, and mobile layouts
+- ⚡ Fast client-side navigation with Next.js App Router
+
+## 🛠 Tech Stack
+
+- **Next.js 16** — App Router
+- **TypeScript** — strict type checking
+- **Tailwind CSS v4** — styling and design tokens
+- **Radix UI** — accessible UI primitives
+- **Recharts** — data visualization
+- **Lucide React** — icons
+- **next-themes** — theme switching
+- **localStorage** — temporary invoice persistence
+
+## 📂 Project Structure
+
+```text
+src/
+├── app/                  # Application routes
+├── components/           # Reusable UI and feature components
+├── data/                 # Mock/seed data
+├── hooks/                # Application hooks
+├── lib/                  # Calculations, selectors and utilities
+└── types/                # Shared TypeScript types
+```
+
+### Important Architecture Decisions
+
+Invoice calculations are centralized in:
+
+```text
+src/lib/calculations.ts
+```
+This keeps subtotal, tax, discount, total, and overdue calculations consistent across the application.
+
+Invoice persistence is handled through:
+
+```text
+src/hooks/use-invoices.ts
+```
+
+The application uses a consistent invoice-store interface, making the persistence layer easier to replace with a real API or database later.
+
+## 🗺️ Routes
+
+| Route | Description |
+|---|---|
+| `/dashboard` | Overview and revenue dashboard |
+| `/invoices` | Invoice management |
+| `/invoices/new` | Create a new invoice |
+| `/invoices/[id]` | Invoice details |
+| `/clients` | Client management |
+| `/clients/[id]` | Client details |
+| `/expenses` | Expense tracking |
+| `/settings` | Application settings |
+
+## 💾 Current Data Model
+
+### Invoices
+
+Invoices can be created, edited, deleted, and have their status updated.
+
+Invoice data is persisted locally using:
+
+```text
+localStorage → invoiceflow:invoices
+```
+
+### Clients & Expenses
+
+Clients and expenses currently use mock data and are available for viewing and filtering.
+
+## 🚀 Getting Started
+
+### Requirements
+
+- Node.js 18+
+- npm
+
+### Installation
 
 ```bash
+git clone https://github.com/MAJESTY111/invoiceflow.git
+cd invoiceflow
 npm install
+```
+
+### Development
+
+```bash
 npm run dev
 ```
 
-Visit `http://localhost:3000` — it redirects to `/dashboard`.
+Open `http://localhost:3000` in your browser.
+
+### Production Build
 
 ```bash
-npm run build   # production build + type check
-npm run lint    # ESLint
-npm start       # serve the production build
+npm run build
+npm start
 ```
 
-## Architecture
+### Lint
 
-- `src/types/` — shared TypeScript interfaces (`Invoice`, `Client`, `Expense`, …)
-- `src/data/` — seed/mock data for clients, invoices, expenses
-- `src/lib/calculations.ts` — the **only** place invoice math (subtotal, tax, discount, total, overdue detection) is calculated. Every page and component reads totals through this module.
-- `src/lib/selectors.ts` — derived data (dashboard stats, monthly revenue, per-client billing stats)
-- `src/lib/format.ts` — currency/date formatting helpers
-- `src/hooks/use-invoices.ts` — localStorage-backed invoice store (create/update-status/delete), exposed via a small pub-sub + `useSyncExternalStore`. This is the seam to swap for real API/Supabase calls later — the hook's return shape (`{ invoices, addInvoice, updateInvoiceStatus, deleteInvoice }`) is what the rest of the app depends on, not the storage mechanism.
-- `src/components/ui/` — base primitives
-- `src/components/{dashboard,invoices,clients,expenses,settings,shared,layout}/` — feature components
-- `src/app/(app)/` — routed pages, wrapped in a shared shell (`layout.tsx`) with the sidebar, header, mobile nav, and toaster
-
-### Routes
-
-```
-/                 → redirects to /dashboard
-/dashboard
-/invoices
-/invoices/new
-/invoices/[id]
-/clients
-/clients/[id]
-/expenses
-/settings
+```bash
+npm run lint
 ```
 
-## Data persistence (current state)
+## ⚠️ Current Limitations
 
-- **Invoices**: created/edited/deleted invoices persist to `localStorage` (`invoiceflow:invoices`), seeded from `src/data/invoices.ts` on first load.
-- **Clients** and **expenses**: currently read-only mock data (no create/edit UI yet — out of scope for this milestone per the spec).
+InvoiceFlow is currently a frontend-focused prototype.
 
-## Known limitations / next steps
+- No authentication or multi-user accounts
+- No real backend or database
+- Clients and expenses currently use mock data
+- No PDF invoice generation
+- No invoice email delivery
+- No payment processing
+- No recurring invoices
+- No multi-currency support
 
-- No authentication or multi-user support.
-- No real backend — swap `use-invoices.ts`'s storage layer for Supabase (or any API) when ready; the hook's public interface is designed not to change.
-- Client and expense creation/editing UI not built yet (milestone spec only required viewing/filtering for those two sections).
-- PDF export / emailing invoices not implemented.
-- Recurring invoices, multi-currency, and payment integrations are not implemented.
+## 🗺️ Roadmap
+
+Future versions could introduce:
+
+- [ ] Supabase/PostgreSQL backend
+- [ ] Authentication and user accounts
+- [ ] Full client CRUD
+- [ ] Full expense CRUD
+- [ ] PDF invoice generation
+- [ ] Invoice email delivery
+- [ ] Payment integrations
+- [ ] Recurring invoices
+- [ ] Multi-currency support
+- [ ] Production deployment
+
+## 🎯 Why I Built This
+
+InvoiceFlow was built as a practical SaaS project focused on creating a realistic business workflow rather than a simple UI demo.
+
+The project explores:
+
+- Building reusable React/Next.js components
+- Structuring a larger frontend application
+- Centralizing business logic
+- Managing client-side state and persistence
+- Creating responsive SaaS interfaces
+- Designing an architecture that can evolve toward a real backend
