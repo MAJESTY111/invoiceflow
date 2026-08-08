@@ -18,7 +18,7 @@ InvoiceFlow provides a polished dashboard for managing invoices, clients, and ex
 
 ### Create Invoice
 
-![InvoiceFlow Create Invoice](screenshots/new invoice.png)
+![InvoiceFlow new invoice](screenshots/new%20invoice.png)
 
 ### Clients
 
@@ -26,7 +26,7 @@ InvoiceFlow provides a polished dashboard for managing invoices, clients, and ex
 
 ### Create Theme
 
-![InvoiceFlow theme](screenshots/light theme.png)
+![InvoiceFlow light theme](screenshots/light%20theme.png)
 
 ## ✨ Features
 
