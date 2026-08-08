@@ -6,6 +6,28 @@ InvoiceFlow provides a polished dashboard for managing invoices, clients, and ex
 
 > **Current status:** Frontend-focused SaaS prototype with mock data and local persistence. No backend or authentication yet.
 
+## 📸 Screenshots
+
+### Dashboard
+
+![InvoiceFlow Dashboard](screenshots/dashboard.png)
+
+### Invoices
+
+![InvoiceFlow Invoices](screenshots/Invoices.png)
+
+### Create Invoice
+
+![InvoiceFlow Create Invoice](screenshots/new invoice.png)
+
+### Clients
+
+![InvoiceFlow Clients](screenshots/clients.png)
+
+### Create Theme
+
+![InvoiceFlow theme](screenshots/light theme.png)
+
 ## ✨ Features
 
 - 📊 Dashboard with revenue and invoice overview
